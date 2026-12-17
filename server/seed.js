@@ -78,7 +78,7 @@ export const GOOGLE_ACCOUNTS = [
 const EASY_LEETCODE_PROBLEMS = [
   {
     code: 'A',
-    title: '1. Two Sum',
+    title: 'Two Sum',
     topic: 'Arrays & Hashing',
     difficulty: 'Beginner',
     points: 100,
@@ -114,7 +114,7 @@ const EASY_LEETCODE_PROBLEMS = [
     starterCode: {
       Python: `import sys
 
-def solve():
+def main():
     data = sys.stdin.read().split()
     if not data:
         return
@@ -125,12 +125,11 @@ def solve():
     # TODO: print the two 0-based indices separated by a space
     pass
 
-if __name__ == "__main__":
-    solve()
+main()
 `,
       JavaScript: `const fs = require('fs');
 
-function solve() {
+function main() {
   const data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);
   if (!data[0]) return;
   const n = Number(data[0]);
@@ -140,7 +139,7 @@ function solve() {
   // TODO: print the two 0-based indices separated by a space
 }
 
-solve();
+main();
 `,
       'C++': `#include <iostream>
 #include <vector>
@@ -158,6 +157,21 @@ int main() {
     return 0;
 }
 `,
+      Java: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int n = sc.nextInt();
+        long[] nums = new long[n];
+        for (int i = 0; i < n; i++) nums[i] = sc.nextLong();
+        long target = sc.nextLong();
+
+        // TODO: print the two 0-based indices separated by a space
+    }
+}
+`,
     },
     testCases: [
       { input: '4\n2 7 11 15\n9', expected: '0 1', isSample: true },
@@ -169,7 +183,7 @@ int main() {
   },
   {
     code: 'B',
-    title: '9. Palindrome Number',
+    title: 'Palindrome Number',
     topic: 'Math & Number Logic',
     difficulty: 'Beginner',
     points: 100,
@@ -199,7 +213,7 @@ int main() {
     starterCode: {
       Python: `import sys
 
-def solve():
+def main():
     s = sys.stdin.read().strip()
     if not s:
         return
@@ -207,18 +221,17 @@ def solve():
     # TODO: print "true" if palindrome else "false"
     pass
 
-if __name__ == "__main__":
-    solve()
+main()
 `,
       JavaScript: `const fs = require('fs');
 
-function solve() {
+function main() {
   const s = fs.readFileSync(0, 'utf8').trim();
 
   // TODO: print "true" if palindrome else "false"
 }
 
-solve();
+main();
 `,
       'C++': `#include <iostream>
 #include <string>
@@ -232,6 +245,18 @@ int main() {
     return 0;
 }
 `,
+      Java: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNext()) return;
+        String s = sc.next();
+
+        // TODO: print "true" if palindrome else "false"
+    }
+}
+`,
     },
     testCases: [
       { input: '121', expected: 'true', isSample: true },
@@ -243,7 +268,7 @@ int main() {
   },
   {
     code: 'C',
-    title: '150. Evaluate Reverse Polish Notation',
+    title: 'Evaluate Reverse Polish Notation',
     topic: 'Stacks & Parsing',
     difficulty: 'Intermediate',
     points: 100,
@@ -276,7 +301,7 @@ int main() {
     starterCode: {
       Python: `import sys
 
-def solve():
+def main():
     data = sys.stdin.read().split()
     if not data:
         return
@@ -286,12 +311,11 @@ def solve():
     # TODO: evaluate Reverse Polish Notation and print the integer result
     pass
 
-if __name__ == "__main__":
-    solve()
+main()
 `,
       JavaScript: `const fs = require('fs');
 
-function solve() {
+function main() {
   const data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);
   if (!data[0]) return;
   const n = Number(data[0]);
@@ -300,7 +324,7 @@ function solve() {
   // TODO: evaluate Reverse Polish Notation and print the integer result
 }
 
-solve();
+main();
 `,
       'C++': `#include <iostream>
 #include <string>
@@ -317,6 +341,20 @@ int main() {
     return 0;
 }
 `,
+      Java: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int n = sc.nextInt();
+        String[] tokens = new String[n];
+        for (int i = 0; i < n; i++) tokens[i] = sc.next();
+
+        // TODO: evaluate Reverse Polish Notation and print the integer result
+    }
+}
+`,
     },
     testCases: [
       { input: '5\n2 1 + 3 *', expected: '9', isSample: true },
@@ -328,7 +366,7 @@ int main() {
   },
   {
     code: 'D',
-    title: '122. Best Time to Buy and Sell Stock II',
+    title: 'Best Time to Buy and Sell Stock II',
     topic: 'Greedy & Stock DP',
     difficulty: 'Intermediate',
     points: 100,
@@ -361,7 +399,7 @@ int main() {
     starterCode: {
       Python: `import sys
 
-def solve():
+def main():
     data = sys.stdin.read().split()
     if not data:
         return
@@ -371,12 +409,11 @@ def solve():
     # TODO: print the maximum profit achievable
     pass
 
-if __name__ == "__main__":
-    solve()
+main()
 `,
       JavaScript: `const fs = require('fs');
 
-function solve() {
+function main() {
   const data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);
   if (!data[0]) return;
   const n = Number(data[0]);
@@ -385,7 +422,7 @@ function solve() {
   // TODO: print the maximum profit achievable
 }
 
-solve();
+main();
 `,
       'C++': `#include <iostream>
 #include <vector>
@@ -399,6 +436,20 @@ int main() {
 
     // TODO: print the maximum profit achievable
     return 0;
+}
+`,
+      Java: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int n = sc.nextInt();
+        long[] prices = new long[n];
+        for (int i = 0; i < n; i++) prices[i] = sc.nextLong();
+
+        // TODO: print the maximum profit achievable
+    }
 }
 `,
     },
@@ -534,7 +585,7 @@ export function seedDatabase() {
     '2026-12-08T12:00:00+05:30',
     '2026-12-08T14:00:00+05:30',
     '08-Dec-2026 · 12:00 PM - 02:00 PM',
-    'Continuous Internal Evaluation (CIE 3) for C Section scheduled from 12:00 PM to 02:00 PM. Complete the 20-question MCQ qualifier first, then solve all 4 problems within the 2-hour proctored window.',
+    'Continuous Internal Evaluation (CIE 3) for C Section scheduled from 12:00 PM to 02:00 PM. Complete the 10-question MCQ qualifier first, then solve all 4 problems within the 2-hour proctored window.',
     1
   );
 
@@ -614,7 +665,7 @@ export function seedDatabase() {
     '2026-12-08T12:00:00+05:30',
     '2026-12-08T14:00:00+05:30',
     '08-Dec-2026 · 12:00 PM - 02:00 PM',
-    'Continuous Internal Evaluation (CIE 3) for Sections A to K. Complete the 20-question MCQ qualifier before entering the Arena.',
+    'Continuous Internal Evaluation (CIE 3) for Sections A to K. Complete the 10-question MCQ qualifier before entering the Arena.',
     1
   );
 
@@ -653,7 +704,10 @@ export function seedDatabase() {
     }
   }
 
-  // Seed 20 Hard MCQ questions for CIE 3 contests
+  // Ensure only the 10 active MCQ questions remain
+  db.prepare('DELETE FROM contest_quiz_questions WHERE question_number > 10').run();
+
+  // Seed 10 MCQ questions for CIE 3 contests
   const upsertQuizQ = db.prepare(`
     INSERT INTO contest_quiz_questions (contest_id, question_number, topic, difficulty, question_text, code_snippet, options_json, correct_index, explanation)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)

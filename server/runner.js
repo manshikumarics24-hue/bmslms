@@ -86,10 +86,30 @@ export async function executeCode({ language, code, stdin = '', timeoutMs = 2500
     }
   }
 
+  if (language === 'Java') {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bmsce-java-'));
+    const srcPath = path.join(tmpDir, 'Main.java');
+    try {
+      fs.writeFileSync(srcPath, code, 'utf8');
+      await execFileAsync('javac', [srcPath], { timeout: 8000 });
+      return await runChild({ cmd: 'java', args: ['-cp', tmpDir, 'Main'], stdin, timeoutMs });
+    } catch (err) {
+      return {
+        ok: false,
+        stdout: '',
+        stderr: (err.stderr || err.message || 'Java compilation failed').trim(),
+        runtimeMs: 0,
+        timedOut: false,
+      };
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  }
+
   return {
     ok: false,
     stdout: '',
-    stderr: `${language} is not supported in this runner. Use Python, JavaScript, or C++.`,
+    stderr: `${language} is not supported in this runner. Use Python, JavaScript, C++, or Java.`,
     runtimeMs: 0,
     timedOut: false,
   };

@@ -125,7 +125,7 @@ export function initSchema() {
       user_id INTEGER NOT NULL,
       answers_json TEXT NOT NULL,
       score INTEGER NOT NULL DEFAULT 0,
-      total_questions INTEGER NOT NULL DEFAULT 20,
+      total_questions INTEGER NOT NULL DEFAULT 10,
       completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       UNIQUE(contest_id, user_id),
       FOREIGN KEY (contest_id) REFERENCES contests(id) ON DELETE CASCADE,

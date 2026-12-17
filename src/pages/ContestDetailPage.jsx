@@ -56,7 +56,7 @@ export default function ContestDetailPage() {
         setRegistration(detail.registration);
         setProblems(detail.problems);
         setQuizAttempt(detail.quizAttempt || null);
-        setQuizCount(detail.quizQuestionCount || 20);
+        setQuizCount(detail.quizQuestionCount || 10);
         setScoreSummary(detail.scoreSummary || null);
         setSubmissions(subRes.submissions);
         setLeaderboard(lbRes.leaderboard);
@@ -207,8 +207,8 @@ export default function ContestDetailPage() {
                           </div>
                           <p className="text-xs text-text-secondary mt-0.5">
                             {quizLocked
-                              ? 'Complete the 20-question MCQ quiz on Arrays, Stacks, Greedy & Math before entering the CIE 3 Arena.'
-                              : 'You have completed the 20-question MCQ qualifier. Arena and problem solving are unlocked.'}
+                              ? 'Complete the 10-question MCQ quiz on Arrays, Stacks, Greedy & Math before entering the CIE 3 Arena.'
+                              : 'You have completed the 10-question MCQ qualifier. Arena and problem solving are unlocked.'}
                           </p>
                         </div>
                       </div>
@@ -397,7 +397,7 @@ export default function ContestDetailPage() {
                     <ShieldCheck size={16} className="text-accent-green shrink-0" />
                     <span>My proctoring integrity</span>
                   </div>
-                  <span className="text-base font-bold text-accent-green">
+                  <span className="text-base font-bold text-accent-green whitespace-nowrap shrink-0">
                     {registration?.integrity_score ?? 100}%
                   </span>
                 </div>

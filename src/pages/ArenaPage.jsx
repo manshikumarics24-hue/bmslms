@@ -14,6 +14,7 @@ import {
   Minimize2,
   Play,
   RotateCcw,
+  ShieldCheck,
   Send,
   Trophy,
   Users,
@@ -64,6 +65,8 @@ export default function ArenaPage() {
   const [newTestInput, setNewTestInput] = useState('');
   const [newTestExpected, setNewTestExpected] = useState('');
   const [outputPayload, setOutputPayload] = useState(null);
+  const [registration, setRegistration] = useState(null);
+  const [fullscreenVerdict, setFullscreenVerdict] = useState(null);
   const [isFullscreenEditor, setIsFullscreenEditor] = useState(false);
   const [fontScale, setFontScale] = useState(100);
 
@@ -101,6 +104,7 @@ export default function ArenaPage() {
       .then(([detail, timerRes]) => {
         if (!active) return;
         setContest(detail.contest);
+        setRegistration(detail.registration || null);
         setProblems(detail.problems);
         const rem = timerRes.remainingSeconds > 0 ? timerRes.remainingSeconds : 7200;
         endTimeMsRef.current = Date.now() + rem * 1000;
@@ -176,7 +180,7 @@ export default function ArenaPage() {
   // Load saved draft or starter code when problem/language changes
   useEffect(() => {
     if (!currentProblem) return;
-    const draftKey = `arena_code_v3_${contestId}_${currentProblem.code}_${language}`;
+    const draftKey = `arena_code_v4_${contestId}_${currentProblem.code}_${language}`;
     const saved = localStorage.getItem(draftKey);
     const starter = currentProblem.starterCode?.[language] || '';
     setCode(saved !== null ? saved : starter);
@@ -184,6 +188,7 @@ export default function ArenaPage() {
     setExtraTests([]);
     setAddingTest(false);
     setOutputPayload(null);
+    setFullscreenVerdict(null);
     setCustomInput(currentProblem.sampleTests?.[0]?.input || '');
   }, [contestId, currentProblem, language]);
 
@@ -191,7 +196,7 @@ export default function ArenaPage() {
   const handleCodeChange = (nextCode) => {
     setCode(nextCode);
     if (currentProblem) {
-      localStorage.setItem(`arena_code_v3_${contestId}_${currentProblem.code}_${language}`, nextCode);
+      localStorage.setItem(`arena_code_v4_${contestId}_${currentProblem.code}_${language}`, nextCode);
     }
   };
 
@@ -242,9 +247,24 @@ export default function ArenaPage() {
         }),
       });
       setSampleResults(res);
+      if (isFullscreenEditor) {
+        setFullscreenVerdict({
+          ok: res.passedCount === res.totalCount,
+          title:
+            res.passedCount === res.totalCount
+              ? `Sample Tests Passed (${res.passedCount}/${res.totalCount})`
+              : `Sample Tests: ${res.passedCount}/${res.totalCount} Passed`,
+          detail: res.results
+            .map((r) => `Case ${r.index}: ${r.passed ? 'Passed' : `Failed (got "${r.stderr || r.actual || ''}", expected "${r.expected}")`}`)
+            .join(' · '),
+        });
+      }
     } catch (err) {
       setOutputPayload({ title: 'Run Error', text: err.message, ok: false });
       setConsoleTab('output');
+      if (isFullscreenEditor) {
+        setFullscreenVerdict({ ok: false, title: 'Run Error', detail: err.message });
+      }
     } finally {
       setRunning(false);
     }
@@ -316,7 +336,6 @@ export default function ArenaPage() {
 
   const handleSubmit = async () => {
     if (!currentProblem) return;
-    setIsFullscreenEditor(false);
     setSubmitting(true);
     setConsoleTab('output');
     try {
@@ -340,6 +359,13 @@ export default function ArenaPage() {
         testResults: res.testResults || [],
         text: sub.output_text || '',
       });
+      if (isFullscreenEditor) {
+        setFullscreenVerdict({
+          ok: sub.verdict === 'Accepted',
+          title: `${sub.verdict} (${sub.passed_tests}/${sub.total_tests} tests · ${sub.runtime_ms}ms)`,
+          detail: sub.output_text || '',
+        });
+      }
       if (sub.verdict === 'Accepted') {
         setProblems((prev) =>
           prev.map((p) => (p.id === currentProblem.id ? { ...p, solved: true } : p))
@@ -703,7 +729,7 @@ export default function ArenaPage() {
               </div>
 
               {/* Constraints */}
-              <div className="space-y-2 pb-4">
+              <div className="space-y-2 pb-2">
                 <h2 className="text-sm font-bold text-slate-900">Constraints & Test Suite</h2>
                 <ul className="list-disc pl-5 space-y-1 text-xs font-mono text-slate-700">
                   {currentProblem.constraints.map((c, idx) => (
@@ -712,6 +738,18 @@ export default function ArenaPage() {
                   <li>Test suite: 2 sample test cases + 3 hidden test cases (evaluated on Submit)</li>
                 </ul>
               </div>
+            </div>
+
+            {/* Bottom-left green integrity pill matching reference screenshot */}
+            <div className="shrink-0 px-4 py-2 border-t border-arena-border bg-white flex items-center justify-between">
+              <div
+                title="Proctoring integrity score"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold"
+              >
+                <ShieldCheck size={14} className="text-emerald-600" />
+                <span>{Math.min(99, registration?.integrity_score ?? 99)}%</span>
+              </div>
+              <span className="text-[11px] text-slate-400">Proctored session</span>
             </div>
           </section>
         )}
@@ -754,22 +792,25 @@ export default function ArenaPage() {
                   <option value="Python" className="text-slate-900">Python</option>
                   <option value="JavaScript" className="text-slate-900">JavaScript</option>
                   <option value="C++" className="text-slate-900">C++</option>
+                  <option value="Java" className="text-slate-900">Java</option>
                 </select>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              {!isFullscreenEditor && (
-                <button
-                  type="button"
-                  disabled={running || submitting}
-                  onClick={handleRunSampleTests}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-btn bg-white border border-arena-border hover:bg-slate-50 text-xs font-semibold text-slate-800 disabled:opacity-50"
-                >
-                  <Play size={13} />
-                  <span>{running ? 'Running...' : 'Run sample tests'}</span>
-                </button>
-              )}
+              <button
+                type="button"
+                disabled={running || submitting}
+                onClick={handleRunSampleTests}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-btn border text-xs font-semibold disabled:opacity-50 ${
+                  isFullscreenEditor
+                    ? 'bg-[#171717] border-neutral-700 hover:bg-neutral-800 text-neutral-100'
+                    : 'bg-white border-arena-border hover:bg-slate-50 text-slate-800'
+                }`}
+              >
+                <Play size={13} />
+                <span>{running ? 'Running...' : 'Run sample tests'}</span>
+              </button>
 
               <button
                 type="button"
@@ -850,6 +891,33 @@ export default function ArenaPage() {
               className="flex-1 bg-black text-slate-100 p-3 resize-none focus:outline-none font-mono text-[13px] leading-6 whitespace-pre overflow-x-auto"
             />
           </div>
+
+          {/* Fullscreen Run / Submit Result Toast (no static test cases shown while coding) */}
+          {isFullscreenEditor && fullscreenVerdict && (
+            <div
+              className={`shrink-0 px-4 py-2.5 border-t flex items-center justify-between gap-3 text-xs ${
+                fullscreenVerdict.ok
+                  ? 'bg-emerald-950/90 border-emerald-800 text-emerald-200'
+                  : 'bg-red-950/90 border-red-800 text-red-200'
+              }`}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                {fullscreenVerdict.ok ? <CheckCircle2 size={15} className="shrink-0" /> : <XCircle size={15} className="shrink-0" />}
+                <span className="font-bold shrink-0">{fullscreenVerdict.title}</span>
+                {fullscreenVerdict.detail && (
+                  <span className="font-mono truncate opacity-90">{fullscreenVerdict.detail}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setFullscreenVerdict(null)}
+                className="p-1 hover:opacity-75 shrink-0"
+                aria-label="Dismiss result"
+              >
+                <X size={14} />
+              </button>
+            </div>
+          )}
 
           {/* Bottom Test & Output Console (hidden while in Fullscreen coding mode) */}
           {!isFullscreenEditor && (
