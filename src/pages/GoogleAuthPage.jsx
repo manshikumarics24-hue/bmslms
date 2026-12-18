@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowLeft, UserPlus } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, warmUpServer } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
 const FALLBACK_GOOGLE_ACCOUNTS = [
@@ -27,6 +27,7 @@ export default function GoogleAuthPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    warmUpServer();
     apiFetch('/api/auth/google-accounts')
       .then((res) => {
         if (Array.isArray(res.accounts) && res.accounts.length > 0) {

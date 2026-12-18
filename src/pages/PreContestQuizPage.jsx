@@ -93,7 +93,7 @@ export default function PreContestQuizPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-white text-slate-900 flex items-center justify-center text-sm font-medium">
-        Loading CIE 3 MCQ Quiz...
+        Loading CCO CIE 3 A to K Section December MCQ Quiz...
       </div>
     );
   }
@@ -123,7 +123,7 @@ export default function PreContestQuizPage() {
             <ArrowLeft size={16} />
           </button>
           <span className="font-semibold text-xs sm:text-sm text-slate-900 truncate">
-            {contest.arena_title || contest.title} — CIE 3 MCQ Qualifier
+            {contest.arena_title || contest.title} — MCQ Qualifier
           </span>
           <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-semibold shrink-0">
             {questions.length} MCQs
@@ -170,7 +170,7 @@ export default function PreContestQuizPage() {
                   Qualifier Completed
                 </div>
                 <p className="text-xs text-emerald-800 mt-0.5">
-                  Your CIE 3 Coding Arena is now unlocked. Click Enter CIE 3 Arena to begin coding.
+                  Your CCO CIE 3 A to K Section December Coding Arena is now unlocked. Click Enter Arena to begin coding.
                 </p>
               </div>
             </div>
@@ -179,7 +179,7 @@ export default function PreContestQuizPage() {
               onClick={() => navigate(`/contests/${contestId}/arena/A`)}
               className="px-4 py-2 rounded-btn bg-brand-submit hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm shrink-0"
             >
-              Enter CIE 3 Arena →
+              Enter Arena →
             </button>
           </div>
         )}
@@ -347,7 +347,7 @@ export default function PreContestQuizPage() {
             <div>
               <h2 className="text-lg font-bold text-slate-900">MCQ Qualifier Submitted</h2>
               <p className="text-sm text-slate-600 mt-1">
-                Your responses have been recorded. You can now enter the CIE 3 Coding Arena.
+                Your responses have been recorded. You can now enter the CCO CIE 3 A to K Section December Coding Arena.
               </p>
             </div>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -364,7 +364,7 @@ export default function PreContestQuizPage() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-btn bg-brand-submit hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold"
               >
                 <Play size={15} />
-                <span>Enter CIE 3 Arena</span>
+                <span>Enter Arena</span>
               </button>
             </div>
           </div>

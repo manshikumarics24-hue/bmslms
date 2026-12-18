@@ -22,6 +22,15 @@ export function setToken(token) {
   else localStorage.removeItem(TOKEN_KEY);
 }
 
+export function warmUpServer() {
+  if (!API_BASE) return;
+  fetch(`${API_BASE}/api/health`, { method: 'GET' }).catch(() => {});
+}
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
 export async function apiFetch(path, options = {}) {
   const token = getToken();
   const headers = {
@@ -33,16 +42,43 @@ export async function apiFetch(path, options = {}) {
   }
 
   const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
-  const res = await fetch(url, {
-    ...options,
-    headers,
-  });
+  const maxAttempts = 4;
+  let lastNetworkErr = null;
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const err = new Error(data.error || `Request failed (${res.status})`);
-    err.status = res.status;
-    throw err;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(url, {
+        ...options,
+        headers,
+      });
+
+      // Retry automatically when Render free-tier is waking up (502/503/504)
+      if ([502, 503, 504].includes(res.status) && attempt < maxAttempts) {
+        await sleep(2500 * attempt);
+        continue;
+      }
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `Request failed (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    } catch (err) {
+      // Network error (e.g. "Load failed" / "Failed to fetch" during server cold start)
+      if (err.status !== undefined) throw err;
+      lastNetworkErr = err;
+      if (attempt < maxAttempts) {
+        await sleep(2500 * attempt);
+        continue;
+      }
+    }
   }
-  return data;
+
+  throw new Error(
+    lastNetworkErr?.message === 'Load failed' || lastNetworkErr?.message === 'Failed to fetch'
+      ? 'Server is waking up — please click again in a few seconds.'
+      : lastNetworkErr?.message || 'Unable to reach server'
+  );
 }

@@ -447,8 +447,8 @@ export default function ArenaPage() {
             <ArrowLeft size={16} />
           </button>
 
-          <span className="font-semibold text-xs sm:text-sm text-slate-900 truncate max-w-[190px] sm:max-w-xs">
-            {contest.arena_title || 'CIE 3 A to K Section'}
+          <span className="font-semibold text-xs sm:text-sm text-slate-900 truncate max-w-[220px] sm:max-w-xs">
+            {contest.arena_title || 'CCO CIE 3 A to K Section December'}
           </span>
 
           <div className="hidden md:flex items-center gap-1 ml-2">
@@ -1393,7 +1393,7 @@ export default function ArenaPage() {
                     : `${finalScoreSummary.totalSubmissions}`}
                 </div>
                 <div className="text-[11px] font-medium text-blue-900 mt-0.5">
-                  {finalScoreSummary.quizScore !== null ? 'CIE 3 Quiz' : 'Submissions'}
+                  {finalScoreSummary.quizScore !== null ? 'CCO CIE 3 Quiz' : 'Submissions'}
                 </div>
               </div>
             </div>

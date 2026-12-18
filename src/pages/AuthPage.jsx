@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Award, Brain, Eye, EyeOff, Github, Target } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
+import { warmUpServer } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthPage({ initialMode = 'signin' }) {
@@ -16,6 +17,10 @@ export default function AuthPage({ initialMode = 'signin' }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [infoMsg, setInfoMsg] = useState('');
+
+  useEffect(() => {
+    warmUpServer();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

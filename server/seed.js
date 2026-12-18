@@ -477,7 +477,7 @@ export function seedUserDefaults(userId) {
     const insertNotif = db.prepare(`
       INSERT INTO notifications (user_id, title, message, is_read) VALUES (?, ?, ?, ?)
     `);
-    insertNotif.run(userId, 'CIE 3 for C Section (12 PM – 2 PM) is LIVE', 'Enter the Arena now. 2 hours remaining on the contest clock.', 0);
+    insertNotif.run(userId, 'CCO CIE 3 A to K Section December is LIVE', 'Enter the Arena now. 2 hours remaining on the contest clock.', 0);
     insertNotif.run(userId, 'Competitive Coding: 99% Complete', 'Finish the final module to claim your 100 XP bonus.', 0);
     insertNotif.run(userId, "Today's Challenge: Signal Grid", 'Solve today’s featured problem to earn +100 pts.', 0);
   }
@@ -571,9 +571,9 @@ export function seedDatabase() {
 
   upsertContest.run(
     'cie-3-c-section',
-    'CIE 3 for C Section',
-    'CIE 3 for C Section',
-    'CIE 3 for C Section · 12:00 PM to 02:00 PM',
+    'CCO CIE 3 A to K Section December',
+    'CCO CIE 3 A to K Section December',
+    'CCO CIE 3 A to K Section December · 12:00 PM to 02:00 PM',
     'Competitive Coding',
     'ICPC',
     'live',
@@ -585,14 +585,14 @@ export function seedDatabase() {
     '2026-12-08T12:00:00+05:30',
     '2026-12-08T14:00:00+05:30',
     '08-Dec-2026 · 12:00 PM - 02:00 PM',
-    'Continuous Internal Evaluation (CIE 3) for C Section scheduled from 12:00 PM to 02:00 PM. Complete the 10-question MCQ qualifier first, then solve all 4 problems within the 2-hour proctored window.',
+    'Continuous Internal Evaluation (CCO CIE 3 A to K Section December) scheduled from 12:00 PM to 02:00 PM. Complete the 10-question MCQ qualifier first, then solve all 4 problems within the 2-hour proctored window.',
     1
   );
 
   upsertContest.run(
     'cie-2-a-to-k',
     'CIE 2 A to K Section December 2026',
-    'CIE 3 A to K Section',
+    'CCO CIE 3 A to K Section December',
     'CIE 2 A to K Section December 2026',
     'Competitive Coding',
     'ICPC',
@@ -651,9 +651,9 @@ export function seedDatabase() {
 
   upsertContest.run(
     'cie-3-a-to-k',
-    'CIE 3 A to K Section December 2026',
-    'CIE 3 A to K Section',
-    'CIE 3 A to K Section December 2026',
+    'CCO CIE 3 A to K Section December',
+    'CCO CIE 3 A to K Section December',
+    'CCO CIE 3 A to K Section December',
     'Competitive Coding',
     'ICPC',
     'live',
@@ -665,7 +665,7 @@ export function seedDatabase() {
     '2026-12-08T12:00:00+05:30',
     '2026-12-08T14:00:00+05:30',
     '08-Dec-2026 · 12:00 PM - 02:00 PM',
-    'Continuous Internal Evaluation (CIE 3) for Sections A to K. Complete the 10-question MCQ qualifier before entering the Arena.',
+    'Continuous Internal Evaluation (CCO CIE 3 A to K Section December). Complete the 10-question MCQ qualifier before entering the Arena.',
     1
   );
 

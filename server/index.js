@@ -965,7 +965,7 @@ if (fs.existsSync(distDir)) {
   });
 }
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`BMSCE LMS server running on http://localhost:${PORT}`);
 });
 
