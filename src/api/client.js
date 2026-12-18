@@ -1,3 +1,5 @@
+import { handleFallbackRequest } from './fallbackBackend';
+
 const TOKEN_KEY = 'demo_portal_token';
 
 function resolveApiBase() {
@@ -27,10 +29,6 @@ export function warmUpServer() {
   fetch(`${API_BASE}/api/health`, { method: 'GET' }).catch(() => {});
 }
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
 export async function apiFetch(path, options = {}) {
   const token = getToken();
   const headers = {
@@ -41,44 +39,36 @@ export async function apiFetch(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
-  const maxAttempts = 4;
-  let lastNetworkErr = null;
-
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    try {
-      const res = await fetch(url, {
-        ...options,
-        headers,
-      });
-
-      // Retry automatically when Render free-tier is waking up (502/503/504)
-      if ([502, 503, 504].includes(res.status) && attempt < maxAttempts) {
-        await sleep(2500 * attempt);
-        continue;
-      }
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const err = new Error(data.error || `Request failed (${res.status})`);
-        err.status = res.status;
-        throw err;
-      }
-      return data;
-    } catch (err) {
-      // Network error (e.g. "Load failed" / "Failed to fetch" during server cold start)
-      if (err.status !== undefined) throw err;
-      lastNetworkErr = err;
-      if (attempt < maxAttempts) {
-        await sleep(2500 * attempt);
-        continue;
-      }
-    }
+  // If already using offline/fallback token, serve instantly without waiting on 502
+  if (token && token.startsWith('local-demo-')) {
+    return handleFallbackRequest(path, options);
   }
 
-  throw new Error(
-    lastNetworkErr?.message === 'Load failed' || lastNetworkErr?.message === 'Failed to fetch'
-      ? 'Server is waking up — please click again in a few seconds.'
-      : lastNetworkErr?.message || 'Unable to reach server'
-  );
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(url, {
+      ...options,
+      headers,
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    if ([502, 503, 504].includes(res.status)) {
+      return handleFallbackRequest(path, options);
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || `Request failed (${res.status})`);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  } catch (err) {
+    if (err.status !== undefined) throw err;
+    // Network error / Render sleeping / timeout -> instant fallback so user is never blocked
+    return handleFallbackRequest(path, options);
+  }
 }

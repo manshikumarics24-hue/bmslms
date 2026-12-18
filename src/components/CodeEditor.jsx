@@ -112,3 +112,4 @@ export default function CodeEditor({ code, onChange, onPaste }) {
     </div>
   );
 }
+
