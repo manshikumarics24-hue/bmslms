@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import CodeEditor from '../components/CodeEditor';
 
 function formatCountdown(totalSeconds) {
   const safe = Math.max(0, totalSeconds);
@@ -860,37 +861,17 @@ export default function ArenaPage() {
             </button>
           </div>
 
-          {/* Full Black Code Editor */}
-          <div className="flex-1 min-h-[180px] bg-black text-slate-100 font-mono text-[13px] leading-6 flex overflow-auto relative">
-            <div className="bg-[#080808] text-neutral-500 select-none text-right py-3 px-3 shrink-0 border-r border-neutral-900">
-              {Array.from({ length: lineCount }, (_, i) => (
-                <div key={i}>{i + 1}</div>
-              ))}
-            </div>
-            <textarea
-              value={code}
-              onChange={(e) => handleCodeChange(e.target.value)}
-              onPaste={() => {
-                apiFetch(`/api/contests/${contestId}/proctoring`, {
-                  method: 'POST',
-                  body: JSON.stringify({ eventType: 'paste_attempt' }),
-                }).catch(() => {});
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Tab') {
-                  e.preventDefault();
-                  const { selectionStart, selectionEnd } = e.target;
-                  const next = code.slice(0, selectionStart) + '    ' + code.slice(selectionEnd);
-                  handleCodeChange(next);
-                  requestAnimationFrame(() => {
-                    e.target.selectionStart = e.target.selectionEnd = selectionStart + 4;
-                  });
-                }
-              }}
-              spellCheck={false}
-              className="flex-1 bg-black text-slate-100 p-3 resize-none focus:outline-none font-mono text-[13px] leading-6 whitespace-pre overflow-x-auto"
-            />
-          </div>
+          {/* Colorful Syntax-Highlighted Black Code Editor */}
+          <CodeEditor
+            code={code}
+            onChange={handleCodeChange}
+            onPaste={() => {
+              apiFetch(`/api/contests/${contestId}/proctoring`, {
+                method: 'POST',
+                body: JSON.stringify({ eventType: 'paste_attempt' }),
+              }).catch(() => {});
+            }}
+          />
 
           {/* Fullscreen Run / Submit Result Toast (no static test cases shown while coding) */}
           {isFullscreenEditor && fullscreenVerdict && (
