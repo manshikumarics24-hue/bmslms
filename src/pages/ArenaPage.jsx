@@ -181,7 +181,7 @@ export default function ArenaPage() {
   // Load saved draft or starter code when problem/language changes
   useEffect(() => {
     if (!currentProblem) return;
-    const draftKey = `arena_code_v5_${contestId}_${currentProblem.code}_${language}`;
+    const draftKey = `arena_code_v6_${contestId}_${currentProblem.code}_${language}`;
     const saved = localStorage.getItem(draftKey);
     const starter = currentProblem.starterCode?.[language] || '';
     setCode(saved !== null ? saved : starter);
@@ -197,7 +197,7 @@ export default function ArenaPage() {
   const handleCodeChange = (nextCode) => {
     setCode(nextCode);
     if (currentProblem) {
-      localStorage.setItem(`arena_code_v5_${contestId}_${currentProblem.code}_${language}`, nextCode);
+      localStorage.setItem(`arena_code_v6_${contestId}_${currentProblem.code}_${language}`, nextCode);
     }
   };
 

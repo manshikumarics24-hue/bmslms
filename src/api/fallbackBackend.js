@@ -141,7 +141,7 @@ const CONTESTS = [
     is_proctored: 1,
     has_code_tag: 0,
     duration_seconds: 7200,
-    participant_count: 184,
+    participant_count: 752,
     problem_count: 6,
     registration_id: 1,
     starts_at: '2027-01-02T09:00:00+05:30',

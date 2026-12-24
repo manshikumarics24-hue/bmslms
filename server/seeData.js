@@ -464,93 +464,6 @@ public class Main {
   },
   {
     code: 'C',
-    title: 'Climbing Stairs',
-    topic: 'Dynamic Programming',
-    difficulty: 'Beginner',
-    points: 100,
-    time_limit_sec: 2,
-    memory_limit_mb: 256,
-    description:
-      'You are climbing a staircase. It takes `n` steps to reach the top.\n\nEach time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?',
-    examples: [
-      {
-        label: 'Example 1',
-        displayInput: 'n = 2',
-        displayOutput: '2',
-        input: '2',
-        output: '2',
-        explanation: '1. 1 step + 1 step  |  2. 2 steps',
-      },
-      {
-        label: 'Example 2',
-        displayInput: 'n = 3',
-        displayOutput: '3',
-        input: '3',
-        output: '3',
-        explanation: '1. 1+1+1  |  2. 1+2  |  3. 2+1',
-      },
-    ],
-    constraints: ['1 <= n <= 45'],
-    starterCode: {
-      Python: `import sys
-
-def main():
-    s = sys.stdin.read().strip()
-    if not s:
-        return
-    n = int(s)
-
-    # TODO: print number of distinct ways to climb n steps
-    pass
-
-main()
-`,
-      JavaScript: `const fs = require('fs');
-
-function main() {
-  const s = fs.readFileSync(0, 'utf8').trim();
-  if (!s) return;
-  const n = Number(s);
-
-  // TODO: print number of distinct ways to climb n steps
-}
-
-main();
-`,
-      'C++': `#include <iostream>
-using namespace std;
-
-int main() {
-    int n;
-    if (!(cin >> n)) return 0;
-
-    // TODO: print number of distinct ways to climb n steps
-    return 0;
-}
-`,
-      Java: `import java.util.*;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        if (!sc.hasNextInt()) return;
-        int n = sc.nextInt();
-
-        // TODO: print number of distinct ways to climb n steps
-    }
-}
-`,
-    },
-    testCases: [
-      { input: '2', expected: '2', isSample: true },
-      { input: '3', expected: '3', isSample: true },
-      { input: '1', expected: '1', isSample: false },
-      { input: '5', expected: '8', isSample: false },
-      { input: '10', expected: '89', isSample: false },
-    ],
-  },
-  {
-    code: 'D',
     title: 'Number of Islands',
     topic: 'Graphs · BFS & DFS',
     difficulty: 'Intermediate',
@@ -645,7 +558,7 @@ public class Main {
     ],
   },
   {
-    code: 'E',
+    code: 'D',
     title: 'Course Schedule',
     topic: 'Topological Sort',
     difficulty: 'Intermediate',
@@ -740,6 +653,93 @@ public class Main {
       { input: '4 3\n1 0\n2 1\n3 2', expected: 'true', isSample: false },
       { input: '3 3\n0 1\n1 2\n2 0', expected: 'false', isSample: false },
       { input: '3 0', expected: 'true', isSample: false },
+    ],
+  },
+  {
+    code: 'E',
+    title: 'Climbing Stairs',
+    topic: 'Dynamic Programming',
+    difficulty: 'Beginner',
+    points: 100,
+    time_limit_sec: 2,
+    memory_limit_mb: 256,
+    description:
+      'You are climbing a staircase. It takes `n` steps to reach the top.\n\nEach time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?',
+    examples: [
+      {
+        label: 'Example 1',
+        displayInput: 'n = 2',
+        displayOutput: '2',
+        input: '2',
+        output: '2',
+        explanation: '1. 1 step + 1 step  |  2. 2 steps',
+      },
+      {
+        label: 'Example 2',
+        displayInput: 'n = 3',
+        displayOutput: '3',
+        input: '3',
+        output: '3',
+        explanation: '1. 1+1+1  |  2. 1+2  |  3. 2+1',
+      },
+    ],
+    constraints: ['1 <= n <= 45'],
+    starterCode: {
+      Python: `import sys
+
+def main():
+    s = sys.stdin.read().strip()
+    if not s:
+        return
+    n = int(s)
+
+    # TODO: print number of distinct ways to climb n steps
+    pass
+
+main()
+`,
+      JavaScript: `const fs = require('fs');
+
+function main() {
+  const s = fs.readFileSync(0, 'utf8').trim();
+  if (!s) return;
+  const n = Number(s);
+
+  // TODO: print number of distinct ways to climb n steps
+}
+
+main();
+`,
+      'C++': `#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    if (!(cin >> n)) return 0;
+
+    // TODO: print number of distinct ways to climb n steps
+    return 0;
+}
+`,
+      Java: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int n = sc.nextInt();
+
+        // TODO: print number of distinct ways to climb n steps
+    }
+}
+`,
+    },
+    testCases: [
+      { input: '2', expected: '2', isSample: true },
+      { input: '3', expected: '3', isSample: true },
+      { input: '1', expected: '1', isSample: false },
+      { input: '5', expected: '8', isSample: false },
+      { input: '10', expected: '89', isSample: false },
     ],
   },
   {
