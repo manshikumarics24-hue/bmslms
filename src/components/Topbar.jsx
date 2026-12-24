@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, CheckCheck, Coins, Flame, LogOut, Menu, Moon, Search, Settings, User, X } from 'lucide-react';
+import { Bell, CheckCheck, Coins, Flame, Keyboard, LogOut, Menu, Moon, Search, User, X } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -200,13 +200,16 @@ export default function Topbar({ onOpenMobileMenu }) {
             </button>
 
             {profileOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-card bg-[#0D131F] border border-border-subtle shadow-auth-card overflow-hidden z-50">
+              <div className="absolute right-0 mt-2 w-64 rounded-card bg-surface border border-border-subtle shadow-auth-card overflow-hidden z-50">
                 <div className="px-4 py-3.5 border-b border-border-subtle">
-                  <div className="text-[13px] font-medium text-text-secondary truncate">
+                  <div className="text-sm font-semibold text-white truncate">
+                    {user?.name?.split(' ')[0] || 'Manshi'}
+                  </div>
+                  <div className="text-xs text-text-secondary truncate mt-0.5">
                     {user?.email}
                   </div>
-                  <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-brand-blue/15 text-brand-blue text-[11px] font-bold uppercase tracking-wide">
-                    {user?.role || 'STUDENT'}
+                  <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-elevated border border-border-subtle text-text-secondary text-[11px] font-medium capitalize">
+                    {(user?.role || 'student').toLowerCase()}
                   </span>
                 </div>
                 <div className="p-1.5 space-y-0.5 border-b border-border-subtle">
@@ -219,18 +222,18 @@ export default function Topbar({ onOpenMobileMenu }) {
                     className="w-full flex items-center gap-3 px-3 py-2 rounded-btn text-sm font-medium text-text-primary hover:bg-elevated transition-colors"
                   >
                     <User size={15} className="text-text-secondary" />
-                    Profile
+                    Profile &amp; settings
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setProfileOpen(false);
-                      setAccountModal('settings');
+                      setSearchOpen(true);
                     }}
                     className="w-full flex items-center gap-3 px-3 py-2 rounded-btn text-sm font-medium text-text-primary hover:bg-elevated transition-colors"
                   >
-                    <Settings size={15} className="text-text-secondary" />
-                    Settings
+                    <Keyboard size={15} className="text-text-secondary" />
+                    Keyboard shortcuts
                   </button>
                 </div>
                 <div className="p-1.5">
