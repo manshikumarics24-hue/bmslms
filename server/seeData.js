@@ -274,6 +274,15 @@ class ListNode:
         self.val = val
         self.next = next
 
+def reverse_list(head):
+    prev, curr = None, head
+    while curr:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+    return prev
+
 def main():
     data = sys.stdin.read().split()
     if not data:
@@ -281,8 +290,18 @@ def main():
     n = int(data[0])
     vals = [int(x) for x in data[1:1 + n]]
 
-    # TODO: reverse the linked list and print values space-separated
-    pass
+    dummy = ListNode(0)
+    tail = dummy
+    for v in vals:
+        tail.next = ListNode(v)
+        tail = tail.next
+
+    rev = reverse_list(dummy.next)
+    out = []
+    while rev:
+        out.append(str(rev.val))
+        rev = rev.next
+    print(" ".join(out))
 
 main()
 `,
@@ -294,7 +313,11 @@ function main() {
   const n = Number(data[0]);
   const vals = data.slice(1, 1 + n).map(Number);
 
-  // TODO: reverse the linked list and print values space-separated
+  const reversed = [];
+  for (let i = vals.length - 1; i >= 0; i--) {
+    reversed.push(vals[i]);
+  }
+  console.log(reversed.join(' '));
 }
 
 main();
@@ -309,7 +332,10 @@ int main() {
     vector<int> vals(n);
     for (int i = 0; i < n; i++) cin >> vals[i];
 
-    // TODO: reverse and print values space-separated
+    for (int i = n - 1; i >= 0; i--) {
+        cout << vals[i] << (i > 0 ? " " : "");
+    }
+    cout << "\\n";
     return 0;
 }
 `,
@@ -323,7 +349,12 @@ public class Main {
         int[] vals = new int[n];
         for (int i = 0; i < n; i++) vals[i] = sc.nextInt();
 
-        // TODO: reverse and print values space-separated
+        StringBuilder sb = new StringBuilder();
+        for (int i = n - 1; i >= 0; i--) {
+            if (sb.length() > 0) sb.append(" ");
+            sb.append(vals[i]);
+        }
+        System.out.println(sb.toString());
     }
 }
 `,
@@ -751,8 +782,14 @@ def main():
     coins = [int(x) for x in data[1:1 + n]]
     amount = int(data[1 + n])
 
-    # TODO: print fewest coins needed or -1
-    pass
+    dp = [amount + 1] * (amount + 1)
+    dp[0] = 0
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+
+    print(dp[amount] if dp[amount] <= amount else -1)
 
 main()
 `,
@@ -765,12 +802,20 @@ function main() {
   const coins = data.slice(1, 1 + n).map(Number);
   const amount = Number(data[1 + n]);
 
-  // TODO: print fewest coins needed or -1
+  const dp = Array(amount + 1).fill(amount + 1);
+  dp[0] = 0;
+  for (let a = 1; a <= amount; a++) {
+    for (const c of coins) {
+      if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);
+    }
+  }
+  console.log(dp[amount] <= amount ? dp[amount] : -1);
 }
 
 main();
 `,
-      'C++': `#include <iostream>
+      'C++': `#include <algorithm>
+#include <iostream>
 #include <vector>
 using namespace std;
 
@@ -782,7 +827,14 @@ int main() {
     int amount;
     cin >> amount;
 
-    // TODO: print fewest coins needed or -1
+    vector<int> dp(amount + 1, amount + 1);
+    dp[0] = 0;
+    for (int a = 1; a <= amount; a++) {
+        for (int c : coins) {
+            if (c <= a) dp[a] = min(dp[a], dp[a - c] + 1);
+        }
+    }
+    cout << (dp[amount] <= amount ? dp[amount] : -1) << "\\n";
     return 0;
 }
 `,
@@ -797,7 +849,15 @@ public class Main {
         for (int i = 0; i < n; i++) coins[i] = sc.nextInt();
         int amount = sc.nextInt();
 
-        // TODO: print fewest coins needed or -1
+        int[] dp = new int[amount + 1];
+        Arrays.fill(dp, amount + 1);
+        dp[0] = 0;
+        for (int a = 1; a <= amount; a++) {
+            for (int c : coins) {
+                if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);
+            }
+        }
+        System.out.println(dp[amount] <= amount ? dp[amount] : -1);
     }
 }
 `,
@@ -811,3 +871,4 @@ public class Main {
     ],
   },
 ];
+

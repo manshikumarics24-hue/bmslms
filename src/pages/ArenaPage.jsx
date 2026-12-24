@@ -71,8 +71,8 @@ export default function ArenaPage() {
   const [isFullscreenEditor, setIsFullscreenEditor] = useState(false);
   const [fontScale, setFontScale] = useState(100);
 
-  // Resizable split pane
-  const [leftWidthPct, setLeftWidthPct] = useState(45);
+  // Resizable split pane (50/50 left Description, right Code)
+  const [leftWidthPct, setLeftWidthPct] = useState(50);
   const draggingRef = useRef(false);
 
   // Modals
@@ -181,7 +181,7 @@ export default function ArenaPage() {
   // Load saved draft or starter code when problem/language changes
   useEffect(() => {
     if (!currentProblem) return;
-    const draftKey = `arena_code_v4_${contestId}_${currentProblem.code}_${language}`;
+    const draftKey = `arena_code_v5_${contestId}_${currentProblem.code}_${language}`;
     const saved = localStorage.getItem(draftKey);
     const starter = currentProblem.starterCode?.[language] || '';
     setCode(saved !== null ? saved : starter);
@@ -197,7 +197,7 @@ export default function ArenaPage() {
   const handleCodeChange = (nextCode) => {
     setCode(nextCode);
     if (currentProblem) {
-      localStorage.setItem(`arena_code_v4_${contestId}_${currentProblem.code}_${language}`, nextCode);
+      localStorage.setItem(`arena_code_v5_${contestId}_${currentProblem.code}_${language}`, nextCode);
     }
   };
 
@@ -584,13 +584,13 @@ export default function ArenaPage() {
         </div>
       )}
 
-      {/* Main Resizable Split Workspace */}
-      <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+      {/* Main Resizable Split Workspace (Left half: Description, Right half: Code) */}
+      <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
         {/* Left Pane: Problem Description */}
         {!isFullscreenEditor && (
           <section
             style={{ '--left-pane-w': `${leftWidthPct}%` }}
-            className="flex flex-col bg-white border-b lg:border-b-0 lg:border-r border-arena-border min-h-0 w-full lg:w-[var(--left-pane-w)] lg:h-full max-h-[45vh] lg:max-h-none"
+            className="flex flex-col bg-white border-b md:border-b-0 md:border-r border-arena-border min-h-0 w-full md:w-[var(--left-pane-w)] md:h-full max-h-[45vh] md:max-h-none"
           >
             <div className="h-10 shrink-0 bg-arena-subtle border-b border-arena-border px-4 flex items-center justify-between">
               <span className="px-3 py-1 rounded-chip bg-white border border-arena-border text-xs font-semibold text-slate-900 shadow-arena-panel">
@@ -761,7 +761,7 @@ export default function ArenaPage() {
             onMouseDown={() => {
               draggingRef.current = true;
             }}
-            className="hidden lg:flex w-1.5 bg-slate-200 hover:bg-blue-400 cursor-col-resize items-center justify-center shrink-0 transition-colors"
+            className="hidden md:flex w-1.5 bg-slate-200 hover:bg-purple-400 cursor-col-resize items-center justify-center shrink-0 transition-colors"
             title="Drag to resize panels"
           />
         )}
