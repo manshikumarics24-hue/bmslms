@@ -89,13 +89,13 @@ export default function Topbar({ onOpenMobileMenu }) {
 
   return (
     <>
-      <header className="h-topbar sticky top-0 z-20 bg-canvas/95 backdrop-blur border-b border-border-subtle px-4 lg:px-6 flex items-center justify-between gap-4">
+      <header className="h-topbar sticky top-0 z-20 bg-canvas/95 backdrop-blur border-b border-border-subtle px-4 md:px-6 flex items-center justify-between gap-4">
         {/* Left: mobile menu + search trigger */}
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden p-2 rounded-btn text-text-secondary hover:text-white hover:bg-elevated"
+            className="md:hidden p-2 rounded-btn text-text-secondary hover:text-white hover:bg-elevated"
             aria-label="Open navigation menu"
           >
             <Menu size={20} />

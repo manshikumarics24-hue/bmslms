@@ -95,7 +95,7 @@ export default function Sidebar({ expanded, onToggle, mobileOpen, onMobileClose 
           <button
             type="button"
             onClick={onMobileClose}
-            className="lg:hidden p-1.5 rounded-btn text-text-secondary hover:text-white hover:bg-elevated"
+            className="md:hidden p-1.5 rounded-btn text-text-secondary hover:text-white hover:bg-elevated"
           >
             <X size={18} />
           </button>
@@ -107,7 +107,7 @@ export default function Sidebar({ expanded, onToggle, mobileOpen, onMobileClose 
         type="button"
         onClick={onToggle}
         title={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
-        className="hidden lg:flex items-center justify-center w-6 h-6 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-white hover:border-border-hover absolute -right-3 top-[66px] z-30 shadow-dark-card transition-colors"
+        className="hidden md:flex items-center justify-center w-6 h-6 rounded-full bg-surface border border-border-subtle text-text-secondary hover:text-white hover:border-border-hover absolute -right-3 top-[66px] z-30 shadow-dark-card transition-colors"
       >
         {isExpanded ? <ChevronLeft size={13} /> : <ChevronRight size={13} />}
       </button>
@@ -148,7 +148,7 @@ export default function Sidebar({ expanded, onToggle, mobileOpen, onMobileClose 
 
                   {/* Tooltip in collapsed mode */}
                   {!isExpanded && hoveredItem === item.label && (
-                    <div className="hidden lg:block absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 whitespace-nowrap px-2.5 py-1.5 rounded-btn bg-surface border border-border-subtle text-xs font-medium text-white shadow-auth-card pointer-events-none">
+                    <div className="hidden md:block absolute left-full top-1/2 -translate-y-1/2 ml-3 z-50 whitespace-nowrap px-2.5 py-1.5 rounded-btn bg-surface border border-border-subtle text-xs font-medium text-white shadow-auth-card pointer-events-none">
                       {item.label}
                     </div>
                   )}
@@ -165,7 +165,7 @@ export default function Sidebar({ expanded, onToggle, mobileOpen, onMobileClose 
     <>
       {/* Desktop rail */}
       <aside
-        className={`hidden lg:block shrink-0 transition-all duration-200 ${
+        className={`hidden md:block shrink-0 transition-all duration-200 ${
           expanded ? 'w-sidebar-expanded' : 'w-sidebar-collapsed'
         }`}
       >
@@ -174,7 +174,7 @@ export default function Sidebar({ expanded, onToggle, mobileOpen, onMobileClose 
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 md:hidden flex">
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={onMobileClose} />
           <aside className="relative w-64 max-w-[80vw] h-full z-10">{renderContent(true)}</aside>
         </div>
