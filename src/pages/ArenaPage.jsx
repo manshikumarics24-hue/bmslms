@@ -699,15 +699,6 @@ export default function ArenaPage() {
                   <div key={i} className="space-y-2">
                     <div className="flex items-center justify-between">
                       <h2 className="text-sm font-bold text-slate-900">{ex.label}:</h2>
-                      <button
-                        type="button"
-                        disabled={running}
-                        onClick={() => handleRunSingleTest(i)}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 border border-arena-border hover:border-blue-400 text-[11px] font-sans font-semibold text-slate-700"
-                      >
-                        <Play size={10} />
-                        Run Case
-                      </button>
                     </div>
                     <div className="border-l-2 border-slate-300 pl-3.5 py-0.5 font-mono text-xs text-slate-800 space-y-1">
                       <div>
@@ -902,9 +893,9 @@ export default function ArenaPage() {
 
           {/* Bottom Test & Output Console (hidden while in Fullscreen coding mode) */}
           {!isFullscreenEditor && (
-          <div className="h-56 shrink-0 bg-white border-t border-arena-border flex flex-col">
-            <div className="h-9 shrink-0 bg-arena-subtle border-b border-arena-border px-4 flex items-center justify-between gap-4 text-xs font-medium">
-              <div className="flex items-center gap-5 h-full">
+          <div className="h-40 shrink-0 bg-white border-t border-arena-border flex flex-col">
+            <div className="h-9 shrink-0 bg-arena-subtle border-b border-arena-border px-4 flex items-center justify-between gap-2 text-xs font-medium">
+              <div className="flex items-center gap-4 h-full">
                 {[
                   { key: 'sample', label: 'Sample Tests' },
                   { key: 'custom', label: 'Custom Input' },
@@ -914,7 +905,7 @@ export default function ArenaPage() {
                     key={t.key}
                     type="button"
                     onClick={() => setConsoleTab(t.key)}
-                    className={`h-full border-b-2 transition-colors ${
+                    className={`h-full whitespace-nowrap border-b-2 transition-colors ${
                       consoleTab === t.key
                         ? 'border-slate-900 text-slate-900 font-semibold'
                         : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -925,22 +916,22 @@ export default function ArenaPage() {
                 ))}
               </div>
               {consoleTab === 'sample' && (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setAddingTest((v) => !v)}
-                    className="px-2.5 py-1 rounded border border-arena-border bg-white hover:bg-slate-50 text-slate-800 text-[11px] font-semibold"
+                    className="whitespace-nowrap px-2.5 py-1 rounded border border-arena-border bg-white hover:bg-slate-50 text-slate-800 text-[11px] font-semibold"
                   >
-                    + Add Test Case
+                    + Add Case
                   </button>
                   <button
                     type="button"
                     disabled={running}
                     onClick={handleRunSampleTests}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold disabled:opacity-50"
+                    className="whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold disabled:opacity-50"
                   >
                     <Play size={10} />
-                    {running ? 'Running...' : 'Run All Tests'}
+                    {running ? 'Running...' : 'Run Tests'}
                   </button>
                 </div>
               )}
@@ -1041,14 +1032,6 @@ export default function ArenaPage() {
                                     {runItem.passed ? 'Passed' : 'Failed'} ({runItem.runtimeMs}ms)
                                   </span>
                                 )}
-                                <button
-                                  type="button"
-                                  disabled={running}
-                                  onClick={() => handleRunSingleTest(idx)}
-                                  className="px-2 py-0.5 rounded bg-white border border-arena-border hover:border-blue-400 text-[11px] font-semibold text-slate-800"
-                                >
-                                  Run
-                                </button>
                               </div>
                             </div>
                             <div className="text-[11px] text-slate-600">
@@ -1068,18 +1051,8 @@ export default function ArenaPage() {
                               </div>
                             )}
                           </div>
-                          <div className="flex items-center justify-between">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setCustomInput(tc.input);
-                                setConsoleTab('custom');
-                              }}
-                              className="text-[11px] font-sans text-blue-600 hover:underline"
-                            >
-                              Edit in Custom Input →
-                            </button>
-                            {tc.isExtra && (
+                          {tc.isExtra && (
+                            <div className="flex items-center justify-end">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -1091,8 +1064,8 @@ export default function ArenaPage() {
                               >
                                 Remove
                               </button>
-                            )}
-                          </div>
+                            </div>
+                          )}
                         </div>
                       );
                     })}
