@@ -196,7 +196,9 @@ export default function Topbar({ onOpenMobileMenu }) {
               title={user?.email}
               aria-label="Account menu"
             >
-              {user?.avatar_initials || 'MA'}
+              {user?.avatar_initials && user.avatar_initials.length >= 2
+                ? user.avatar_initials
+                : user?.name?.trim().slice(0, 2).toUpperCase() || 'MA'}
             </button>
 
             {profileOpen && (

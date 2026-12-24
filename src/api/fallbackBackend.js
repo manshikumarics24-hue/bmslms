@@ -382,7 +382,7 @@ function loadState() {
       level: 7,
       rank_title: 'Engineer',
       streak_days: 2,
-      avatar_initials: 'M',
+      avatar_initials: 'MA',
     },
     notifications: [
       { id: 1, title: 'CCO CIE 3 A to K Section December is LIVE', message: 'Enter the Arena now. 2 hours remaining on the contest clock.', is_read: 0 },
