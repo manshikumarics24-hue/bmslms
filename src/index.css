@@ -6,9 +6,9 @@
   html,
   body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #111015;
   }
 
-  /* Custom subtle dark scrollbars */
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
@@ -17,27 +17,24 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(100, 116, 139, 0.35);
+    background: rgba(168, 85, 247, 0.25);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.55);
+    background: rgba(216, 180, 254, 0.45);
   }
 }
 
-/* Landing page hero ambient glow */
 .hero-ambient-bg {
-  background-color: #090D16;
+  background-color: #111015;
   background-image:
-    radial-gradient(circle at 22% 55%, rgba(120, 53, 15, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 78% 45%, rgba(16, 85, 65, 0.18) 0%, transparent 45%);
+    radial-gradient(circle at 22% 55%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 78% 45%, rgba(216, 180, 254, 0.12) 0%, transparent 45%);
 }
 
-/* Auth right showcase mesh */
 .auth-showcase-bg {
-  background-color: #0B0F17;
+  background-color: #111015;
   background-image:
-    radial-gradient(circle at 80% 10%, rgba(154, 52, 18, 0.36) 0%, transparent 50%),
-    radial-gradient(circle at 85% 65%, rgba(20, 83, 45, 0.22) 0%, transparent 50%);
+    radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.26) 0%, transparent 50%),
+    radial-gradient(circle at 85% 65%, rgba(126, 34, 206, 0.18) 0%, transparent 50%);
 }
-

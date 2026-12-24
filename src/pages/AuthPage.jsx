@@ -144,7 +144,7 @@ export default function AuthPage({ initialMode = 'signin' }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-btn bg-[#25AEF8] hover:bg-brand-blue-hover text-slate-950 font-semibold text-sm transition-colors disabled:opacity-60"
+              className="w-full py-2.5 rounded-btn bg-brand-blue hover:bg-brand-blue-hover text-slate-950 font-semibold text-sm transition-colors disabled:opacity-60"
             >
               {loading ? 'Please wait...' : mode === 'signin' ? 'Sign in' : 'Create account'}
             </button>

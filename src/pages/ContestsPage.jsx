@@ -188,10 +188,10 @@ export default function ContestsPage() {
           </select>
         </div>
 
-        {/* Contest Cards Grid */}
+        {/* Contest Cards Grid matching screenshot */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            {[1, 2, 3].map((i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {[1, 2, 3, 4].map((i) => (
               <div key={i} className="h-64 rounded-card bg-surface border border-border-subtle animate-pulse" />
             ))}
           </div>
@@ -202,7 +202,7 @@ export default function ContestsPage() {
             <p className="text-xs text-text-secondary mt-1">Clear filters or search terms to view all contests.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {contests.map((contest) => (
               <div
                 key={contest.id}
@@ -262,7 +262,7 @@ export default function ContestsPage() {
                       </span>
                     )}
                     {Boolean(contest.is_proctored) && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-chip bg-canvas border border-border-subtle text-[11px] text-text-secondary">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-chip bg-amber-500/10 border border-amber-500/30 text-[11px] font-medium text-amber-400">
                         <Shield size={11} />
                         Proctored
                       </span>

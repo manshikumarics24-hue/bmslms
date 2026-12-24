@@ -173,8 +173,8 @@ export default function CoursesPage() {
 
                     {/* Top-right XP Pill */}
                     <div className="absolute top-3 right-3">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-gold-bright text-slate-950 text-xs font-bold">
-                        <Star size={11} className="fill-slate-950" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/90 border border-accent-lavender/40 text-brand-blue text-xs font-semibold">
+                        <Star size={11} />
                         {course.xp_reward} XP
                       </span>
                     </div>

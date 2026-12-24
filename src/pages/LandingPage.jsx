@@ -83,7 +83,7 @@ export default function LandingPage() {
               }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-slate-950 shadow-sm hover:opacity-95 transition-opacity"
               style={{
-                background: 'linear-gradient(90deg, #F97316 0%, #4ADE80 100%)',
+                background: 'linear-gradient(90deg, #C084FC 0%, #D8B4FE 100%)',
               }}
             >
               <span>Request a walkthrough</span>
@@ -148,9 +148,9 @@ export default function LandingPage() {
           <h1 className="max-w-4xl text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.08] text-white">
             Teaching, assessment
             <br />
-            and accreditation in <span className="text-[#2294E6]">one</span>
+            and accreditation in <span className="text-brand-blue">one</span>
             <br />
-            <span className="text-[#2294E6]">place</span>
+            <span className="text-brand-blue">place</span>
           </h1>
 
           <p className="mt-7 max-w-2xl text-base sm:text-xl text-text-secondary leading-relaxed">
@@ -168,7 +168,7 @@ export default function LandingPage() {
               }}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-base font-semibold text-slate-950 shadow-kpi-card hover:opacity-95 transition-opacity"
               style={{
-                background: 'linear-gradient(90deg, #F97316 0%, #4ADE80 100%)',
+                background: 'linear-gradient(90deg, #C084FC 0%, #D8B4FE 100%)',
               }}
             >
               <span>Request a walkthrough</span>

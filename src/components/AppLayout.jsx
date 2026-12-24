@@ -4,7 +4,7 @@ import Topbar from './Topbar';
 import Footer from './Footer';
 
 export default function AppLayout({ children }) {
-  const [sidebarExpanded, setSidebarExpanded] = useState(false);
+  const [sidebarExpanded, setSidebarExpanded] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (

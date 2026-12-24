@@ -482,6 +482,7 @@ export function seedUserDefaults(userId) {
     insertNotif.run(userId, "Today's Challenge: Signal Grid", 'Solve today’s featured problem to earn +100 pts.', 0);
   }
 
+  db.prepare(`INSERT OR IGNORE INTO contest_registrations (contest_id, user_id) VALUES ('see-exam-c-section', ?)`).run(userId);
   db.prepare(`INSERT OR IGNORE INTO contest_registrations (contest_id, user_id) VALUES ('cie-3-c-section', ?)`).run(userId);
   db.prepare(`INSERT OR IGNORE INTO contest_registrations (contest_id, user_id) VALUES ('cie-3-a-to-k', ?)`).run(userId);
   db.prepare(`INSERT OR IGNORE INTO contest_registrations (contest_id, user_id) VALUES ('cie-2-a-to-k', ?)`).run(userId);
@@ -568,6 +569,26 @@ export function seedDatabase() {
       display_date = excluded.display_date,
       requires_quiz = excluded.requires_quiz
   `);
+
+  upsertContest.run(
+    'see-exam-c-section',
+    'SEE Exam Section C',
+    'SEE Exam Section C',
+    'SEE Exam Section C · 02-Jan-2027',
+    'Competitive Coding',
+    'ICPC',
+    'live',
+    'Course',
+    1,
+    0,
+    7200,
+    184,
+    '2027-01-02T09:00:00+05:30',
+    '2027-01-02T11:00:00+05:30',
+    '02-Jan-2027 at 09:00 AM',
+    'Semester End Examination (SEE) Coding Assessment for Section C scheduled for 2nd January 2027. Complete all 4 problems within the 2-hour proctored Arena.',
+    0
+  );
 
   upsertContest.run(
     'cie-3-c-section',
@@ -684,7 +705,7 @@ export function seedDatabase() {
       test_cases_json = excluded.test_cases_json
   `);
 
-  for (const contestId of ['cie-3-c-section', 'cie-3-a-to-k', 'cie-2-a-to-k']) {
+  for (const contestId of ['see-exam-c-section', 'cie-3-c-section', 'cie-3-a-to-k', 'cie-2-a-to-k']) {
     for (const p of EASY_LEETCODE_PROBLEMS) {
       upsertProblem.run(
         contestId,

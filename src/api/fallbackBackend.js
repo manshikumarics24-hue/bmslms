@@ -129,6 +129,27 @@ const COURSES = [
 
 const CONTESTS = [
   {
+    id: 'see-exam-c-section',
+    title: 'SEE Exam Section C',
+    arena_title: 'SEE Exam Section C',
+    subtitle: 'SEE Exam Section C · 02-Jan-2027',
+    category: 'Competitive Coding',
+    scoring_type: 'ICPC',
+    status: 'live',
+    access_type: 'Course',
+    is_proctored: 1,
+    has_code_tag: 0,
+    duration_seconds: 7200,
+    participant_count: 184,
+    problem_count: 4,
+    registration_id: 1,
+    starts_at: '2027-01-02T09:00:00+05:30',
+    ends_at: '2027-01-02T11:00:00+05:30',
+    display_date: '02-Jan-2027 at 09:00 AM',
+    overview_text: 'Semester End Examination (SEE) Coding Assessment for Section C scheduled for 2nd January 2027. Complete all 4 problems within the 2-hour proctored Arena.',
+    requires_quiz: 0,
+  },
+  {
     id: 'cie-3-c-section',
     title: 'CCO CIE 3 A to K Section December',
     arena_title: 'CCO CIE 3 A to K Section December',
@@ -676,3 +697,4 @@ export async function handleFallbackRequest(path, options = {}) {
 
   return { ok: true };
 }
+

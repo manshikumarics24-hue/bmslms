@@ -33,7 +33,7 @@ const NAV_GROUPS = [
       { label: 'My Courses', to: '/courses?tab=my', matchPath: '/courses', icon: BookOpen },
       { label: 'Join Course', to: '/courses', icon: UserPlus },
       { label: 'Assignments', to: '/courses/competitive-coding?tab=assignments', icon: FileCode2 },
-      { label: 'Quizzes', to: '/courses/competitive-coding?tab=content', icon: ClipboardList },
+      { label: 'Quizzes', to: '/quizzes', icon: ClipboardList },
       { label: 'Join Session', to: '/dashboard?session=1', icon: Video },
     ],
   },
@@ -85,7 +85,7 @@ export default function Sidebar({ expanded, onToggle, mobileOpen, onMobileClose 
   };
 
   const renderContent = (isExpanded) => (
-    <div className="flex flex-col h-full bg-canvas border-r border-border-subtle relative select-none">
+    <div className="flex flex-col h-full bg-surface border-r border-border-subtle relative select-none">
       {/* Top logo bar */}
       <div className="h-topbar flex items-center justify-between px-4 border-b border-border-subtle shrink-0">
         <NavLink to="/dashboard" className="flex items-center overflow-hidden">
@@ -135,14 +135,14 @@ export default function Sidebar({ expanded, onToggle, mobileOpen, onMobileClose 
                     to={item.to}
                     onClick={() => mobileOpen && onMobileClose()}
                     className={`flex items-center gap-3 rounded-btn transition-colors ${
-                      isExpanded ? 'px-2.5 py-2' : 'justify-center py-2.5 px-2'
+                      isExpanded ? 'px-3 py-2' : 'justify-center py-2.5 px-2'
                     } ${
                       active
-                        ? 'bg-brand-blue/15 text-brand-blue border border-brand-blue/30'
+                        ? 'bg-gradient-to-r from-[#2E2545] to-[#1F1C2A] text-white border border-[#4C3D75]'
                         : 'text-text-secondary hover:text-white hover:bg-elevated/70 border border-transparent'
                     }`}
                   >
-                    <Icon size={18} className="shrink-0" strokeWidth={1.85} />
+                    <Icon size={17} className={`shrink-0 ${active ? 'text-brand-blue' : ''}`} strokeWidth={1.85} />
                     {isExpanded && <span className="text-[13px] font-medium truncate">{item.label}</span>}
                   </NavLink>
 

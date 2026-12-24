@@ -118,14 +118,14 @@ export default function Topbar({ onOpenMobileMenu }) {
 
         {/* Right: streak, XP, theme, bell, profile */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2B180E] border border-accent-flame/30 text-accent-amber text-xs font-semibold">
+          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-border-subtle text-text-primary text-xs font-medium">
             <Flame size={13} className="text-accent-flame" />
-            <span>{user?.streak_days ?? 2} day streak</span>
+            <span>{user?.streak_days ?? 1}-day streak</span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2A1F0D] border border-accent-gold/30 text-accent-gold-bright text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-border-subtle text-text-primary text-xs font-medium">
             <Coins size={13} className="text-accent-gold" />
-            <span>{user?.xp ?? 6948}</span>
+            <span>{(user?.xp ?? 6948).toLocaleString()} XP</span>
           </div>
 
           <button
@@ -150,7 +150,7 @@ export default function Topbar({ onOpenMobileMenu }) {
             >
               <Bell size={17} />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-accent-red text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-accent-lavender text-white text-[10px] font-bold flex items-center justify-center">
                   {unreadCount}
                 </span>
               )}
@@ -187,19 +187,16 @@ export default function Topbar({ onOpenMobileMenu }) {
             )}
           </div>
 
-          {/* Profile Menu Trigger matching Image 5 */}
+          {/* Profile Menu Trigger matching screenshots */}
           <div className="relative" ref={profileRef}>
             <button
               type="button"
               onClick={() => setProfileOpen((o) => !o)}
-              className="flex items-center justify-center px-2 py-1.5 rounded-btn hover:bg-elevated transition-colors"
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-elevated border border-border-subtle hover:border-brand-blue text-xs font-semibold text-white transition-colors"
               title={user?.email}
               aria-label="Account menu"
             >
-              <span className="relative flex flex-col items-center justify-center w-2 h-6">
-                <span className="w-1 h-6 rounded-full bg-brand-blue" />
-                <span className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-brand-blue ring-2 ring-canvas" />
-              </span>
+              {user?.avatar_initials || 'MA'}
             </button>
 
             {profileOpen && (

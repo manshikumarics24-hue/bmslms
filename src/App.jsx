@@ -9,6 +9,7 @@ import CourseDetailPage from './pages/CourseDetailPage';
 import ContestsPage from './pages/ContestsPage';
 import ContestDetailPage from './pages/ContestDetailPage';
 import PreContestQuizPage from './pages/PreContestQuizPage';
+import QuizzesPage from './pages/QuizzesPage';
 import ArenaPage from './pages/ArenaPage';
 
 function ProtectedRoute({ children }) {
@@ -58,6 +59,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <CourseDetailPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/quizzes"
+            element={
+              <ProtectedRoute>
+                <QuizzesPage />
               </ProtectedRoute>
             }
           />

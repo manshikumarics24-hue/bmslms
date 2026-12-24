@@ -9,10 +9,10 @@ export default function BrandLogo({ showText = true, gradientText = false, size 
       <span
         className={`${boxSize} rounded-lg flex items-center justify-center shrink-0 shadow-sm`}
         style={{
-          background: 'linear-gradient(135deg, #EF4444 0%, #F97316 52%, #22C55E 100%)',
+          background: 'linear-gradient(135deg, #C084FC 0%, #A855F7 100%)',
         }}
       >
-        <Code2 size={iconSize} className="text-white" strokeWidth={2.4} />
+        <Code2 size={iconSize} className="text-[#111015]" strokeWidth={2.5} />
       </span>
       {showText && (
         <span
@@ -20,7 +20,7 @@ export default function BrandLogo({ showText = true, gradientText = false, size 
             size === 'sm' ? 'text-base' : 'text-lg'
           } ${
             gradientText
-              ? 'bg-gradient-to-r from-orange-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent'
+              ? 'bg-gradient-to-r from-purple-300 via-fuchsia-200 to-purple-400 bg-clip-text text-transparent'
               : 'text-white'
           }`}
         >
@@ -30,4 +30,3 @@ export default function BrandLogo({ showText = true, gradientText = false, size 
     </span>
   );
 }
-
