@@ -1,5 +1,6 @@
 // Resilient in-browser fallback backend so the Vercel app works instantaneously
 // even when the Render free-tier backend is sleeping or returning 502.
+import { SEE_CODING_PROBLEMS, SEE_QUIZ_QUESTIONS } from '../../server/seeData.js';
 
 const STORAGE_KEY = 'bmsce_lms_fallback_state_v1';
 
@@ -141,13 +142,13 @@ const CONTESTS = [
     has_code_tag: 0,
     duration_seconds: 7200,
     participant_count: 184,
-    problem_count: 4,
+    problem_count: 6,
     registration_id: 1,
     starts_at: '2027-01-02T09:00:00+05:30',
     ends_at: '2027-01-02T11:00:00+05:30',
     display_date: '02-Jan-2027 at 09:00 AM',
-    overview_text: 'Semester End Examination (SEE) Coding Assessment for Section C scheduled for 2nd January 2027. Complete all 4 problems within the 2-hour proctored Arena.',
-    requires_quiz: 0,
+    overview_text: 'Semester End Examination (SEE) Coding Assessment for Section C scheduled for 2nd January 2027. Complete the 20-question 30-minute MCQ quiz first, then solve all 6 problems within the 2-hour proctored Arena.',
+    requires_quiz: 1,
   },
   {
     id: 'cie-3-c-section',
@@ -527,6 +528,11 @@ export async function handleFallbackRequest(path, options = {}) {
   if (contestMatch) {
     const contestId = contestMatch[1];
     const contest = CONTESTS.find((c) => c.id === contestId) || CONTESTS[0];
+    const problemSet =
+      contestId === 'see-exam-c-section'
+        ? SEE_CODING_PROBLEMS.map((p, idx) => ({ ...p, id: 100 + idx + 1 }))
+        : PROBLEMS;
+    const quizSet = contestId === 'see-exam-c-section' ? SEE_QUIZ_QUESTIONS : QUIZ_QUESTIONS;
     const reg = state.registrations[contestId] || {
       contest_id: contestId,
       started_at: null,
@@ -540,14 +546,14 @@ export async function handleFallbackRequest(path, options = {}) {
       activity_log: [],
     };
     const solvedIds = new Set(state.submissions.filter((s) => s.contest_id === contestId && s.verdict === 'Accepted').map((s) => s.problem_id));
-    const problems = PROBLEMS.map((p) => ({
+    const problems = problemSet.map((p) => ({
       ...p,
       contest_id: contestId,
       sampleTests: p.testCases.filter((t) => t.isSample),
       solved: solvedIds.has(p.id),
     }));
     const quizAttempt = state.quizAttempts[contestId] || null;
-    const problemBreakdown = PROBLEMS.map((p) => ({
+    const problemBreakdown = problemSet.map((p) => ({
       code: p.code,
       title: p.title,
       points: p.points,
@@ -560,14 +566,14 @@ export async function handleFallbackRequest(path, options = {}) {
       registration: reg,
       problems,
       quizAttempt,
-      quizQuestionCount: 10,
+      quizQuestionCount: quizSet.length,
       scoreSummary: {
         codingScore: problemBreakdown.reduce((a, b) => a + b.earnedPoints, 0),
-        maxCodingScore: 400,
+        maxCodingScore: problemSet.reduce((a, p) => a + p.points, 0),
         solvedCount: solvedIds.size,
-        totalProblems: 4,
+        totalProblems: problemSet.length,
         quizScore: quizAttempt?.score ?? null,
-        quizTotal: quizAttempt ? 10 : null,
+        quizTotal: quizAttempt ? quizSet.length : null,
         totalSubmissions: state.submissions.filter((s) => s.contest_id === contestId).length,
         problemBreakdown,
       },
@@ -578,9 +584,10 @@ export async function handleFallbackRequest(path, options = {}) {
   if (quizMatch) {
     const contestId = quizMatch[1];
     const contest = CONTESTS.find((c) => c.id === contestId) || CONTESTS[0];
+    const quizSet = contestId === 'see-exam-c-section' ? SEE_QUIZ_QUESTIONS : QUIZ_QUESTIONS;
     return {
       contest,
-      questions: QUIZ_QUESTIONS.map(({ correct_index: _c, explanation: _e, ...rest }) => rest),
+      questions: quizSet.map(({ correct_index: _c, explanation: _e, ...rest }) => rest),
       attempt: state.quizAttempts[contestId] || null,
     };
   }
@@ -588,11 +595,12 @@ export async function handleFallbackRequest(path, options = {}) {
   const quizSubMatch = urlPath.match(/^\/api\/contests\/([^/]+)\/quiz\/submit$/);
   if (quizSubMatch && method === 'POST') {
     const contestId = quizSubMatch[1];
+    const quizSet = contestId === 'see-exam-c-section' ? SEE_QUIZ_QUESTIONS : QUIZ_QUESTIONS;
     let score = 0;
-    for (const q of QUIZ_QUESTIONS) {
+    for (const q of quizSet) {
       if (Number(body.answers?.[String(q.question_number)]) === q.correct_index) score += 1;
     }
-    const attempt = { score, total_questions: 10, completed_at: new Date().toISOString() };
+    const attempt = { score, total_questions: quizSet.length, completed_at: new Date().toISOString() };
     state.quizAttempts[contestId] = attempt;
     saveState(state);
     return { attempt, review: [] };
@@ -631,7 +639,12 @@ export async function handleFallbackRequest(path, options = {}) {
 
   const runMatch = urlPath.match(/^\/api\/contests\/([^/]+)\/run$/);
   if (runMatch && method === 'POST') {
-    const prob = PROBLEMS.find((p) => p.code === body.problemCode) || PROBLEMS[0];
+    const contestId = runMatch[1];
+    const problemSet =
+      contestId === 'see-exam-c-section'
+        ? SEE_CODING_PROBLEMS.map((p, idx) => ({ ...p, id: 100 + idx + 1 }))
+        : PROBLEMS;
+    const prob = problemSet.find((p) => p.code === body.problemCode) || problemSet[0];
     if (body.customInput !== undefined && body.customInput !== null) {
       return { mode: 'custom', result: evaluateCodeLocal(body.language, body.code || '', String(body.customInput)) };
     }
@@ -655,7 +668,11 @@ export async function handleFallbackRequest(path, options = {}) {
   const subMatch = urlPath.match(/^\/api\/contests\/([^/]+)\/submit$/);
   if (subMatch && method === 'POST') {
     const contestId = subMatch[1];
-    const prob = PROBLEMS.find((p) => p.code === body.problemCode) || PROBLEMS[0];
+    const problemSet =
+      contestId === 'see-exam-c-section'
+        ? SEE_CODING_PROBLEMS.map((p, idx) => ({ ...p, id: 100 + idx + 1 }))
+        : PROBLEMS;
+    const prob = problemSet.find((p) => p.code === body.problemCode) || problemSet[0];
     let passed = 0;
     const testResults = prob.testCases.map((tc, i) => {
       const r = evaluateCodeLocal(body.language, body.code || '', tc.input);

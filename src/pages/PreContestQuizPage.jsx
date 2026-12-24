@@ -5,11 +5,19 @@ import {
   ArrowRight,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   Play,
   ShieldAlert,
 } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+
+function formatTimer(totalSec) {
+  const safe = Math.max(0, totalSec);
+  const m = Math.floor(safe / 60);
+  const s = safe % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
 
 export default function PreContestQuizPage() {
   const { contestId } = useParams();
@@ -24,6 +32,7 @@ export default function PreContestQuizPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [quizSecondsLeft, setQuizSecondsLeft] = useState(1800); // 30-minute quiz timer
 
   useEffect(() => {
     let active = true;
@@ -55,8 +64,37 @@ export default function PreContestQuizPage() {
 
   const currentQuestion = questions[currentIdx] || null;
   const answeredCount = Object.keys(answers).filter(
-    (k) => answers[k] !== undefined && answers[k] !== null
+    (k) => answers[String(k)] !== undefined && answers[String(k)] !== null
   ).length;
+
+  // 30-minute descending quiz countdown timer
+  useEffect(() => {
+    if (loading || attempt || questions.length === 0) return;
+    const interval = setInterval(() => {
+      setQuizSecondsLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [loading, attempt, questions.length]);
+
+  useEffect(() => {
+    if (quizSecondsLeft === 0 && !attempt && !submitting && questions.length > 0) {
+      apiFetch(`/api/contests/${contestId}/quiz/submit`, {
+        method: 'POST',
+        body: JSON.stringify({ answers, autoExpired: true }),
+      })
+        .then((res) => {
+          setAttempt(res.attempt);
+          refreshUser();
+        })
+        .catch(() => {});
+    }
+  }, [quizSecondsLeft, attempt, submitting, questions.length, contestId, answers, refreshUser]);
 
   const handleSelectOption = (qNum, optionIndex) => {
     if (attempt) return;
@@ -131,6 +169,15 @@ export default function PreContestQuizPage() {
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
+          {!attempt && (
+            <div
+              title="30-minute quiz timer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-btn bg-amber-50 border border-amber-300 text-amber-800 font-mono text-xs font-bold"
+            >
+              <Clock size={13} />
+              <span>{formatTimer(quizSecondsLeft)}</span>
+            </div>
+          )}
           <div className="px-3 py-1 rounded-btn bg-[#D1FAE5] border border-emerald-300 text-[#15803D] font-mono text-xs font-bold">
             {answeredCount}/{questions.length} answered
           </div>

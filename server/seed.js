@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { db } from './db.js';
 import { HARD_CIE3_QUIZ_QUESTIONS } from './quizData.js';
+import { SEE_CODING_PROBLEMS, SEE_QUIZ_QUESTIONS } from './seeData.js';
 
 export const GOOGLE_ACCOUNTS = [
   {
@@ -586,8 +587,8 @@ export function seedDatabase() {
     '2027-01-02T09:00:00+05:30',
     '2027-01-02T11:00:00+05:30',
     '02-Jan-2027 at 09:00 AM',
-    'Semester End Examination (SEE) Coding Assessment for Section C scheduled for 2nd January 2027. Complete all 4 problems within the 2-hour proctored Arena.',
-    0
+    'Semester End Examination (SEE) Coding Assessment for Section C scheduled for 2nd January 2027. Complete the 20-question 30-minute MCQ quiz first, then solve all 6 problems within the 2-hour proctored Arena.',
+    1
   );
 
   upsertContest.run(
@@ -705,7 +706,7 @@ export function seedDatabase() {
       test_cases_json = excluded.test_cases_json
   `);
 
-  for (const contestId of ['see-exam-c-section', 'cie-3-c-section', 'cie-3-a-to-k', 'cie-2-a-to-k']) {
+  for (const contestId of ['cie-3-c-section', 'cie-3-a-to-k', 'cie-2-a-to-k']) {
     for (const p of EASY_LEETCODE_PROBLEMS) {
       upsertProblem.run(
         contestId,
@@ -725,10 +726,28 @@ export function seedDatabase() {
     }
   }
 
-  // Ensure only the 10 active MCQ questions remain
-  db.prepare('DELETE FROM contest_quiz_questions WHERE question_number > 10').run();
+  for (const p of SEE_CODING_PROBLEMS) {
+    upsertProblem.run(
+      'see-exam-c-section',
+      p.code,
+      p.title,
+      p.topic,
+      p.difficulty,
+      p.points,
+      p.time_limit_sec,
+      p.memory_limit_mb,
+      p.description,
+      JSON.stringify(p.examples),
+      JSON.stringify(p.constraints),
+      JSON.stringify(p.starterCode),
+      JSON.stringify(p.testCases)
+    );
+  }
 
-  // Seed 10 MCQ questions for CIE 3 contests
+  // Ensure CIE 3 has 10 questions and SEE Exam has 20 questions
+  db.prepare("DELETE FROM contest_quiz_questions WHERE contest_id IN ('cie-3-c-section', 'cie-3-a-to-k') AND question_number > 10").run();
+
+  // Seed 10 MCQ questions for CIE 3 contests & 20 MCQ questions for SEE Exam Section C
   const upsertQuizQ = db.prepare(`
     INSERT INTO contest_quiz_questions (contest_id, question_number, topic, difficulty, question_text, code_snippet, options_json, correct_index, explanation)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -756,6 +775,20 @@ export function seedDatabase() {
         q.explanation
       );
     }
+  }
+
+  for (const q of SEE_QUIZ_QUESTIONS) {
+    upsertQuizQ.run(
+      'see-exam-c-section',
+      q.question_number,
+      q.topic,
+      q.difficulty,
+      q.question_text,
+      q.code_snippet,
+      JSON.stringify(q.options),
+      q.correct_index,
+      q.explanation
+    );
   }
 
   // Seed Google accounts + legacy demo accounts idempotently

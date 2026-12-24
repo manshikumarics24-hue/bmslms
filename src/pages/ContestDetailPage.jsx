@@ -202,13 +202,13 @@ export default function ContestDetailPage() {
                         <div>
                           <div className="text-sm font-semibold text-white">
                             {quizLocked
-                              ? `CCO CIE 3 A to K Section December Qualifier Required (${quizCount} MCQs)`
-                              : 'CCO CIE 3 A to K Section December Qualifier Completed'}
+                              ? `${contest.title} Qualifier Required (${quizCount} MCQs · 30m)`
+                              : `${contest.title} Qualifier Completed`}
                           </div>
                           <p className="text-xs text-text-secondary mt-0.5">
                             {quizLocked
-                              ? 'Complete the 10-question MCQ quiz on Arrays, Stacks, Greedy & Math before entering the Arena.'
-                              : 'You have completed the 10-question MCQ qualifier. Arena and problem solving are unlocked.'}
+                              ? `Complete the ${quizCount}-question 30-minute MCQ quiz before entering the Arena.`
+                              : `You have completed the ${quizCount}-question MCQ qualifier. Arena and problem solving are unlocked.`}
                           </p>
                         </div>
                       </div>

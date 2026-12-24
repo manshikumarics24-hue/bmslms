@@ -604,7 +604,7 @@ app.post('/api/contests/:contestId/quiz/submit', authMiddleware, (req, res) => {
   }
 
   const unanswered = questions.filter((q) => answers[String(q.question_number)] === undefined || answers[String(q.question_number)] === null);
-  if (unanswered.length > 0) {
+  if (unanswered.length > 0 && !req.body?.autoExpired) {
     return res.status(400).json({
       error: `Please answer all ${questions.length} questions before submitting (${unanswered.length} remaining).`,
     });
