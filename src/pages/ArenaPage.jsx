@@ -891,55 +891,32 @@ export default function ArenaPage() {
             </div>
           )}
 
-          {/* Bottom Test & Output Console (hidden while in Fullscreen coding mode) */}
+          {/* Bottom Sample Tests Console (hidden while in Fullscreen coding mode) */}
           {!isFullscreenEditor && (
-          <div className="h-40 shrink-0 bg-white border-t border-arena-border flex flex-col">
-            <div className="h-9 shrink-0 bg-arena-subtle border-b border-arena-border px-4 flex items-center justify-between gap-2 text-xs font-medium">
-              <div className="flex items-center gap-4 h-full">
-                {[
-                  { key: 'sample', label: 'Sample Tests' },
-                  { key: 'custom', label: 'Custom Input' },
-                  { key: 'output', label: 'Output' },
-                ].map((t) => (
-                  <button
-                    key={t.key}
-                    type="button"
-                    onClick={() => setConsoleTab(t.key)}
-                    className={`h-full whitespace-nowrap border-b-2 transition-colors ${
-                      consoleTab === t.key
-                        ? 'border-slate-900 text-slate-900 font-semibold'
-                        : 'border-transparent text-slate-500 hover:text-slate-800'
-                    }`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-              {consoleTab === 'sample' && (
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setAddingTest((v) => !v)}
-                    className="whitespace-nowrap px-2.5 py-1 rounded border border-arena-border bg-white hover:bg-slate-50 text-slate-800 text-[11px] font-semibold"
-                  >
-                    + Add Case
-                  </button>
-                  <button
-                    type="button"
-                    disabled={running}
-                    onClick={handleRunSampleTests}
-                    className="whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold disabled:opacity-50"
-                  >
-                    <Play size={10} />
-                    {running ? 'Running...' : 'Run Tests'}
-                  </button>
-                </div>
+          <div className="h-32 shrink-0 bg-white border-t border-arena-border flex flex-col">
+            <div className="h-7 shrink-0 bg-arena-subtle border-b border-arena-border px-4 flex items-center justify-between text-xs font-medium">
+              <span className="h-full inline-flex items-center border-b-2 border-slate-900 text-slate-900 font-semibold">
+                Sample Tests
+              </span>
+              {outputPayload && (
+                <button
+                  type="button"
+                  onClick={() => setConsoleTab(consoleTab === 'output' ? 'sample' : 'output')}
+                  className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
+                    outputPayload.ok ? 'text-emerald-700 bg-emerald-50' : 'text-red-700 bg-red-50'
+                  }`}
+                >
+                  {outputPayload.title}
+                  {typeof outputPayload.passedTests === 'number'
+                    ? ` (${outputPayload.passedTests}/${outputPayload.totalTests})`
+                    : ''}
+                </button>
               )}
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3.5 text-xs">
+            <div className="flex-1 overflow-y-auto p-2.5 text-xs">
               {consoleTab === 'sample' && (
-                <div className="space-y-3">
+                <div className="space-y-2">
                   {addingTest && (
                     <div className="p-3 rounded-btn bg-arena-subtle border border-blue-300 space-y-2">
                       <div className="font-semibold text-slate-800">Add Custom Test Case</div>
